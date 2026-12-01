@@ -16,7 +16,7 @@ public class RecursionDP
         int step = 3;
 
         int[] memo1 = new int[step+1];
-        System.out.println("Stairclimb Mem0 :" + stairsClimbMemo(step, memo1));
+        System.out.println("Stairclimb Memo :" + stairsClimbMemo(step, memo1));
 
         
 
