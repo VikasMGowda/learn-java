@@ -21,6 +21,9 @@ public class TreeSolutions
 
         System.out.println();
         System.out.println("get Maximum Value : "+ getMaxValue(root));
+
+        System.out.println();
+        print1ToN(root);
     }
 
     public static TreeNode createBinaryTree()
@@ -119,10 +122,27 @@ public static int getMaxValue(TreeNode root)
 
     int leftMaxValue = getMaxValue(root.left);
     int rightMaxValue = getMaxValue(root.right);
+    int maxValue = Math.max(leftMaxValue, rightMaxValue);
+    int max = Math.max(root.data, maxValue);
 
-    return getMaxValue(root);
+    return maxValue;
 
 }
 
 
+public static void print1ToN(TreeNode root)
+{
+    if(root == null )
+        return;
+
+
+    System.out.print(root.data + " ");
+
+    print1ToN(root.left);
+    print1ToN(root.right);
 }
+
+
+}
+
+
