@@ -5,6 +5,7 @@ public class PrintDuplicateValue2
         int[] numbers ={3,2,0,2,4,1};
 
         printDuplicates2(numbers);
+        System.out.println(containsDuplicate(numbers));
     }
     
     public static void printDuplicates2(int[] numbers)
@@ -25,4 +26,25 @@ public class PrintDuplicateValue2
             }
         }
     }
+
+
+    public static boolean containsDuplicate(int[] numbers)
+    {
+        int[] frequency = new int[numbers.length + 1];
+
+        for(int i = 0; i < numbers.length; i++)
+        {
+            int value = numbers[i];
+
+            frequency[value]++;
+
+            if(frequency[value] > 1)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
+
