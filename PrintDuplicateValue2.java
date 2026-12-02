@@ -6,6 +6,7 @@ public class PrintDuplicateValue2
 
         printDuplicates2(numbers);
         System.out.println(containsDuplicate(numbers));
+        checkIsVisited(numbers);
     }
     
     public static void printDuplicates2(int[] numbers)
@@ -45,6 +46,24 @@ public class PrintDuplicateValue2
         }
 
         return false;
+    }
+
+    public static void checkIsVisited(int[] numbers)
+    {
+    
+        for(int i=0; i<numbers.length; i++)
+        {
+            int values = Math.abs(numbers[i]);
+
+            if(numbers[values] < 0)
+            {
+                System.out.println(values);
+            }
+            else
+            {
+                numbers[values] = numbers[values]* -1;
+            }
+        }
     }
 }
 
