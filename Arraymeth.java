@@ -5,7 +5,7 @@ public class Arraymeth
     
     int a[]={10,20,30,40};
     return a;
-     
+    
     }
     
     public static void main(String[]args)
@@ -18,7 +18,7 @@ public class Arraymeth
         for(int i=0; i<b.length;i++)
             {
         System.out.println(b[i]+" ");
-       }
+    }
 
         b[0]=100;
         
