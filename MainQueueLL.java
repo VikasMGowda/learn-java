@@ -14,30 +14,34 @@ public class MainQueueLL
 
         System.out.println("Is Empty : " + queue.isEmpty());
 
-        queue.enqeue(10);
-        queue.enqeue(20);
-        queue.enqeue(30);
-        queue.enqeue(40);
-        queue.enqeue(50);
+        // Enqueue
+        queue.enqueue(10);
+        queue.enqueue(20);
+        queue.enqueue(30);
+        queue.enqueue(40);
+        queue.enqueue(50);
 
         System.out.println();
 
         queue.display();
 
-        System.out.println("front element "+ queue.peek());
+        System.out.println("Front element: " + queue.peek());
 
         System.out.println();
-
-        queue.display();
 
         System.out.println("------------");
+        System.out.println("Dequeue");
+        System.out.println("------------");
 
-        System.out.println("dequeue ");
+        System.out.println("Deleted: " + queue.dequeue());
+        System.out.println("Deleted: " + queue.dequeue());
 
-        System.out.println(queue.dequeue());
-        System.out.println(queue.dequeue());
-        
+        System.out.println("\nAfter Dequeue:");
 
+        queue.display();
 
+        System.out.println("\nFront element: " + queue.peek());
+
+        System.out.println("Is Empty: " + queue.isEmpty());
     }
 }

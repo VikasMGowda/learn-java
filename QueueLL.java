@@ -17,50 +17,107 @@ public class QueueLL
 
     public QueueLL()
     {
-        front null;
-        rear null;
+        front = null;
+        rear = null;
     }
 
-
-    public void boolean isEmpty()
+    // isEmpty()
+    public boolean isEmpty()
     {
-
+        return front == null;
     }
 
-    //enqueue
-    public void enqeue(int value)
+    // enqueue() - Insert at rear
+    public void enqueue(int value)
     {
-        Node newNodeQ = new Node(value);
+        NodeQLL newNodeQ = new NodeQLL(value);
 
         if(isEmpty())
         {
             front = newNodeQ;
             rear = newNodeQ;
         }
-
         else
         {
             rear.next = newNodeQ;
-            rear  = newNodeQ;
+            rear = newNodeQ;
         }
 
         System.out.println(value + " Inserted");
-
-        //dequeue
-        public int dequeue()
-        {
-            if(isEmpty())
-            {
-                System.out.println("Queue is empty");
-                return -1;
-            }
-
-            int value = front.data;
-
-            front = front.next;
-
-            
-        }
     }
 
+    // dequeue() - Remove from front
+    public int dequeue()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+
+        int value = front.data;
+
+        front = front.next;
+
+        // If queue becomes empty
+        if(front == null)
+        {
+            rear = null;
+        }
+
+        System.out.println(value + " Deleted");
+
+        return value;
+    }
+
+    // peek() - Get front element
+    public int peek()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+
+        return front.data;
+    }
+
+    // getRear() - Get last element
+    public int getRear()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+
+        return rear.data;
+    }
+
+    // display()
+    public void display()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is empty");
+            return;
+        }
+
+        NodeQLL temp = front;
+
+        while(temp != null)
+        {
+            System.out.print(temp.data);
+
+            if(temp.next != null)
+            {
+                System.out.print(" ---> ");
+            }
+
+            temp = temp.next;
+        }
+
+        System.out.println();
+    }
 }
+

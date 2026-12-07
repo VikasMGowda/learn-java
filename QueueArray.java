@@ -95,10 +95,4 @@ public class QueueArray
             System.out.println("-----------");
         }
     }
-
-
-
-
-
-    
 }

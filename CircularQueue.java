@@ -107,7 +107,8 @@ public class CircularQueue
             System.out.println(queue[i]+" ");
 
             i = (i + 1) % size;
-        } while (i != (rear + 1) % size);
+        }
+        while (i != (rear + 1) % size);
 
         System.out.println();
     }
