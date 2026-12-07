@@ -10,6 +10,7 @@
 //IsEmpty : O(1)
 //Space complex : one node uses O(1) space therefore total space used is O(n)
 
+
 public class QueueLL
 {
     NodeQLL front;
@@ -21,7 +22,7 @@ public class QueueLL
         rear = null;
     }
 
-    // isEmpty()
+    // isEmpty() - Check whether queue is empty
     public boolean isEmpty()
     {
         return front == null;
@@ -46,7 +47,7 @@ public class QueueLL
         System.out.println(value + " Inserted");
     }
 
-    // dequeue() - Remove from front
+    // dequeue() - Delete from front
     public int dequeue()
     {
         if(isEmpty())
@@ -94,7 +95,7 @@ public class QueueLL
         return rear.data;
     }
 
-    // display()
+    // display() - Display all elements
     public void display()
     {
         if(isEmpty())

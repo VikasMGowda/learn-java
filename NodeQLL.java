@@ -7,6 +7,5 @@ public class NodeQLL
     public NodeQLL(int data)
     {
         this.data = data;
-        this.next = null;
     }
 }
