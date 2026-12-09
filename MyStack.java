@@ -1,4 +1,4 @@
-public class MyStackGeneric<T>
+class MyStackGeneric<T>
 {
     private Object[] value;
     private int top = -1;
@@ -6,7 +6,7 @@ public class MyStackGeneric<T>
 
     public MyStackGeneric(int size)
     {
-        this.value = new Object[size];
+        value = new Object[size];
         stackMaxSize = size;
     }
 
@@ -60,5 +60,66 @@ public class MyStackGeneric<T>
         {
             System.out.println("[ " + i + " ] --> " + value[i]);
         }
+    }
+}
+
+
+// MAIN CLASS
+class StackMain
+{
+    public static void main(String[] args)
+    {
+        // Integer Stack
+        System.out.println("INTEGER STACK");
+
+        MyStackGeneric<Integer> s1 = new MyStackGeneric<>(5);
+
+        s1.push(10);
+        s1.push(20);
+        s1.push(30);
+        s1.push(40);
+        s1.push(50);
+
+        s1.print();
+
+        System.out.println("Peek: " + s1.peek());
+        System.out.println("Pop: " + s1.pop());
+
+        System.out.println("After popping:");
+        s1.print();
+
+
+        // String Stack
+        System.out.println("\nSTRING STACK");
+
+        MyStackGeneric<String> s2 = new MyStackGeneric<>(5);
+
+        s2.push("Java");
+        s2.push("Python");
+        s2.push("SQL");
+
+        s2.print();
+
+        System.out.println("Peek: " + s2.peek());
+        System.out.println("Pop: " + s2.pop());
+
+        s2.print();
+
+
+        // Double Stack
+        System.out.println("\nDOUBLE STACK");
+
+        MyStackGeneric<Double> s3 = new MyStackGeneric<>(5);
+
+        s3.push(10.5);
+        s3.push(20.5);
+        s3.push(30.5);
+
+        s3.print();
+
+        System.out.println("Peek: " + s3.peek());
+        System.out.println("Pop: " + s3.pop());
+
+        s3.print();
     }
 }
