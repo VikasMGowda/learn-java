@@ -1,16 +1,16 @@
-public class MyStackGeneric
+public class MyStackGeneric<T>
 {
-    public long[] value;
+    private Object[] value;
     private int top = -1;
     private int stackMaxSize = 0;
 
     public MyStackGeneric(int size)
     {
-        this.value = new long[size];
+        this.value = new Object[size];
         stackMaxSize = size;
     }
 
-    public void push(long data)
+    public void push(T data)
     {
         if (top == stackMaxSize - 1)
         {
@@ -22,28 +22,30 @@ public class MyStackGeneric
         value[top] = data;
     }
 
-    public long pop()
+    public T pop()
     {
         if (top == -1)
         {
             System.out.println("Pop failed! Stack is empty");
-            return -1;
+            return null;
         }
 
-        long data = value[top];
+        T data = (T) value[top];
+        value[top] = null;
         top--;
+
         return data;
     }
 
-    public long peek()
+    public T peek()
     {
         if (top == -1)
         {
             System.out.println("Peek failed! Stack is empty");
-            return -1;
+            return null;
         }
 
-        return value[top];
+        return (T) value[top];
     }
 
     public void print()
