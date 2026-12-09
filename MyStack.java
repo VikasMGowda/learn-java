@@ -1,81 +1,62 @@
-public class MyStack
+public class MyStackGeneric
 {
-
-    public int[] value;
+    public long[] value;
     private int top = -1;
     private int stackMaxSize = 0;
 
-    public MyStack(int size)
+    public MyStackGeneric(int size)
     {
-        this.value = new int[size];
+        this.value = new long[size];
         stackMaxSize = size;
     }
-    
-    public void push(int data)
+
+    public void push(long data)
     {
-        if (this.top == this.stackMaxSize-1)
+        if (top == stackMaxSize - 1)
         {
             System.out.println("Push failed! Stack is full");
             return;
         }
-        this.top++;
-        this.value[top] = data;
 
+        top++;
+        value[top] = data;
     }
 
-    public int pop()
+    public long pop()
     {
-        if (this.top == -1)
+        if (top == -1)
         {
-            System.out.println("Pop failed, stack is empty");
+            System.out.println("Pop failed! Stack is empty");
             return -1;
         }
-        
-        int data = this.value[top];
-        this.top--;
+
+        long data = value[top];
+        top--;
         return data;
-
     }
 
-    public int peek()
+    public long peek()
     {
-        if (this.top == -1)
+        if (top == -1)
         {
-            System.out.println("Peek failed, stack is empty");
+            System.out.println("Peek failed! Stack is empty");
             return -1;
         }
 
-        return this.value[this.top];
+        return value[top];
     }
 
     public void print()
     {
-        if (this.top == -1)
+        if (top == -1)
         {
             System.out.println("Stack is empty");
             return;
         }
 
-        for (int i = this.top; i >=0; i--)
+        for (int i = top; i >= 0; i--)
         {
-            System.out.println(" [ " + i + " ]  --> " + this.value[i]);
+            System.out.println("[ " + i + " ] --> " + value[i]);
         }
     }
-public static void main(String[] args) {
-
-    MyStack stack = new MyStack(5);
-
-    stack.push(5);
-    stack.push(10);
-    stack.push(15);
-    stack.push(20);
-
-    stack.print();
-
-    System.out.println(stack.peek());
-
-    System.out.println(stack.pop());
-
-    stack.print();
-}
 }
