@@ -19,15 +19,13 @@ public class CommonStudents {
         batch2.add("manoj");
         batch2.add("amar");
         batch2.add("raju");
+        
 
-        ArrayList<String> result =
-                getCommonStudents(batch1, batch2);
+        ArrayList<String> result = getCommonStudents(batch1, batch2);
 
-        ArrayList<String> result1 =
-                getCommonStudentsFast(batch1, batch2);
+        ArrayList<String> result1 = getCommonStudentsFast(batch1, batch2);
 
-        ArrayList<String> result2 =
-                getCommonStudentsFaster(batch1, batch2);
+        ArrayList<String> result2 = getCommonStudentsFaster(batch1, batch2);
 
         System.out.println("Common Students: " + result);
         System.out.println("Common Students Fast: " + result1);
@@ -35,9 +33,8 @@ public class CommonStudents {
     }
 
     // Approach 1: ArrayList contains()
-    public static ArrayList<String> getCommonStudents(
-            ArrayList<String> list1,
-            ArrayList<String> list2) {
+    public static ArrayList<String> getCommonStudents(ArrayList<String> list1, ArrayList<String> list2)
+    {
 
         ArrayList<String> commonStudents = new ArrayList<>();
 
@@ -52,9 +49,8 @@ public class CommonStudents {
     }
 
     // Approach 2: HashSet
-    public static ArrayList<String> getCommonStudentsFast(
-            ArrayList<String> list1,
-            ArrayList<String> list2) {
+    public static ArrayList<String> getCommonStudentsFast(ArrayList<String> list1, ArrayList<String> list2)
+    {
 
         ArrayList<String> commonStudents = new ArrayList<>();
 
@@ -75,15 +71,15 @@ public class CommonStudents {
     }
 
     // Approach 3: HashMap
-    public static ArrayList<String> getCommonStudentsFaster(
-            ArrayList<String> list1,
-            ArrayList<String> list2) {
+    public static ArrayList<String> getCommonStudentsFaster(ArrayList<String> list1, ArrayList<String> list2)
+    {
 
         ArrayList<String> commonStudents = new ArrayList<>();
 
         HashMap<String, Boolean> list1NamesHashMap = new HashMap<>();
 
-        for (String name : list1) {
+        for (String name : list1)
+        {
             list1NamesHashMap.put(name.toLowerCase(), true);
         }
 
