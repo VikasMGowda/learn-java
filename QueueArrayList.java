@@ -2,33 +2,91 @@ import java.util.ArrayList;
 
 public class QueueArrayList
 {
+    ArrayList<Integer> queue = new ArrayList<>();
+
+    // Constructor
+    public QueueArrayList()
+    {
+        queue = new ArrayList<>();
+    }
+
+    // Check empty
+    public boolean isEmpty()
+    {
+        return queue.isEmpty();
+    }
+
+    // Enqueue
+    public void enqueue(int value)
+    {
+        queue.add(value);
+        System.out.println(value + " inserted");
+    }
+
+    // Dequeue
+    public int dequeue()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is Empty");
+            return -1;
+        }
+
+        return queue.remove(0);
+    }
+
+    // Peek
+    public int peek()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is Empty");
+            return -1;
+        }
+
+        return queue.get(0);
+    }
+
+    // Size
+    public int size()
+    {
+        return queue.size();
+    }
+
+    // Display
+    public void display()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is Empty");
+            return;
+        }
+
+        for(int i = 0; i < queue.size(); i++)
+        {
+            System.out.print(queue.get(i) + " ");
+        }
+
+        System.out.println();
+    }
+
     public static void main(String[] args)
     {
-        ArrayList<Integer> enqueuelist = new ArrayList<>();
+        QueueArrayList q = new QueueArrayList();
 
-        // Enqueue
-        enqueuelist.add(10);
-        enqueuelist.add(20);
-        enqueuelist.add(30);
-        enqueuelist.add(40);
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+        q.enqueue(40);
 
-        System.out.println("Queue: " + enqueuelist);
+        q.display();
 
-        // Peek
-        System.out.println("Front element: " + enqueuelist.get(0));
+        System.out.println("Front: " + q.peek());
 
-        // Dequeue
-        int removed = enqueuelist.remove(0);
+        System.out.println("Removed: " + q.dequeue());
 
-        System.out.println("Removed element: " + removed);
+        q.display();
 
-        // Display
-        System.out.println("Queue after dequeue: " + enqueuelist);
-
-        // isEmpty
-        System.out.println("Is Empty: " + enqueuelist.isEmpty());
-
-        // Size
-        System.out.println("Queue Size: " + enqueuelist.size());
+        System.out.println("Size: " + q.size());
     }
 }
