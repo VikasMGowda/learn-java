@@ -4,8 +4,8 @@ public class AnagramUsingHashMap
 {
     public static void main(String[] args)
     {
-        String str1 = "Silentence";
-        String str2 = "Listen";
+        String str1 = "silent";
+        String str2 = "listen";
         isanagram(str1, str2);
 
         boolean res = isanagram(str1, str2);
